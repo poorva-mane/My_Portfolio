@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poorva Mane · Android & Full-Stack Developer</title>
+<meta name="claude:search" content="A 3D developer portfolio for Poorva Mane, an Android and full-stack developer. A friendly cartoon character waves beside orbiting skill tiles and a floating laptop on a warm dark background. Sections cover skills, projects, experience, education and contact. Resembles a Three.js creative portfolio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#160d08;--ink:#fbeee2;--mute:#c4a894;--or:#ff7a2f;--or2:#ffb347;--glass:rgba(255,255,255,.06);--line:rgba(255,160,100,.22);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 15%,#4a1d0a 0,var(--bg) 60%) fixed;color:var(--ink);font-family:Outfit,system-ui,sans-serif;line-height:1.6}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:4px;padding:6px;border-radius:99px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+nav{max-width:94vw;overflow-x:auto;scrollbar-width:none}nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-size:14px;padding:7px 14px;border-radius:99px}
+nav a:hover,nav a:focus-visible{background:rgba(255,122,47,.25);outline:none}
+main{position:relative;z-index:2}
+section{min-height:100vh;padding:110px 6vw 60px;max-width:1200px;margin:auto}
+#home{display:flex;flex-direction:column;justify-content:center;max-width:none}
+#home>*{max-width:560px}
+h1{font-size:clamp(42px,7vw,88px);line-height:1;margin:.1em 0 .25em;font-weight:600;letter-spacing:-.03em}
+h1 span{background:linear-gradient(90deg,var(--or),var(--or2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(30px,4.5vw,52px);margin:0 0 28px;letter-spacing:-.02em;font-weight:600}
+p.lead{color:var(--mute);font-size:18px;margin:0 0 28px}
+.btn{display:inline-block;padding:13px 26px;border-radius:99px;font-weight:600;text-decoration:none;color:#2a1000;background:linear-gradient(90deg,var(--or),var(--or2));box-shadow:0 8px 30px rgba(255,122,47,.35);margin-right:10px}
+.btn.g{background:var(--glass);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-size:14px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;background:rgba(22,13,8,.7);backdrop-filter:blur(8px);padding:24px;border-radius:24px;border:1px solid var(--line)}
+.skills h3{margin:0 0 10px;font-size:16px;color:var(--or2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.card{perspective:1000px;height:340px;cursor:pointer;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left}
+.card .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.card:hover .in,.card:focus-visible .in,.card.flip .in{transform:rotateY(180deg)}
+.card:focus-visible{outline:2px solid var(--or);outline-offset:4px;border-radius:24px}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,#3b1a0c,#1c0f09);border:1px solid var(--line)}
+.face.b{transform:rotateY(180deg);justify-content:flex-start;background:linear-gradient(160deg,#5a260e,#25120a);font-size:15px}
+.face h3{margin:0 0 6px;font-size:26px}
+.face p{color:var(--mute);margin:0 0 12px}
+.face ul{margin:0;padding-left:18px;color:var(--ink)}
+.face li{margin-bottom:8px}
+.hint{font-size:13px;color:var(--or2)}
+.tl{border-left:2px solid var(--line);padding-left:24px;max-width:760px;background:rgba(22,13,8,.6);backdrop-filter:blur(6px);padding:18px 24px;border-radius:0 20px 20px 0}
+.tl h3{margin:0}.tl .m{color:var(--or2);font-size:14px}
+.tl li{color:var(--mute);margin:6px 0}
+.edu{display:grid;gap:14px;max-width:760px;margin-top:30px}
+.edu div{padding:16px 22px;border-radius:18px;background:rgba(22,13,8,.7);border:1px solid var(--line)}
+.edu b{display:block}.edu small{color:var(--mute)}
+#contact{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#contact .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.gh{display:inline-block;margin-top:6px;padding:8px 18px;border-radius:99px;background:linear-gradient(90deg,var(--or),var(--or2));color:#2a1000;font-weight:600;text-decoration:none;font-size:14px}
+.jobs{position:relative;max-width:760px;padding-left:34px;border-left:2px dashed var(--or)}
+.jobs::before{content:"";position:absolute;left:-9px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--or);box-shadow:0 0 18px var(--or)}
+.jobs h3{font-size:26px;margin:0}.jobs .m{color:var(--or2);margin-bottom:10px}.jobs li{color:var(--mute);margin:8px 0}
+.eduG{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.eduG div{padding:26px;border-radius:28px;background:rgba(22,13,8,.75);backdrop-filter:blur(8px);border:1px solid var(--line)}
+.eduG .big{font-size:52px;font-weight:700;line-height:1;color:var(--or);display:block;margin-bottom:10px}
+.eduG b{display:block;font-size:18px}.eduG small{color:var(--mute);font-size:14px}
+.mail{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;padding:14px 22px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-size:20px;margin-bottom:22px}
+.mail button{font:inherit;font-size:14px;font-weight:600;border:0;border-radius:99px;padding:8px 18px;background:linear-gradient(90deg,var(--or),var(--or2));color:#2a1000;cursor:pointer}
+footer{position:relative;z-index:2;text-align:center;color:var(--mute);font-size:13px;padding:30px}
+@media(max-width:760px){#home{justify-content:flex-start;padding-top:100px}nav a{padding:7px 10px;font-size:13px}section{min-height:auto}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<main>
+<section id="home">
+  <p style="color:var(--or2);margin:0">Hey, I’m Poorva 👋</p>
+  <h1>Android &amp; <span>full-stack</span> developer</h1>
+  <p class="lead">I build offline-first Android apps with Kotlin and Jetpack Compose, and full-stack web apps with Node and MongoDB. B.Tech CSE student, graduating 2027.</p>
+  <div><a class="btn" href="#contact">Hire me</a><a class="btn g" href="#work">See projects</a></div>
+</section>
+
+<section id="skills">
+  <h2>What I build with</h2>
+  <div class="skills">
+    <div><h3>Languages</h3><div class="chips"><span>Kotlin</span><span>Java</span><span>JavaScript</span><span>C</span><span>C++</span></div></div>
+    <div><h3>Android</h3><div class="chips"><span>Jetpack Compose</span><span>Navigation</span><span>ViewModel</span><span>LiveData</span><span>Room</span><span>MVVM</span></div></div>
+    <div><h3>Web</h3><div class="chips"><span>Node.js</span><span>Express.js</span><span>HTML5</span><span>CSS3</span><span>REST APIs</span></div></div>
+    <div><h3>Data &amp; cloud</h3><div class="chips"><span>MongoDB</span><span>MySQL</span><span>AWS EC2, S3, Lambda</span><span>Docker</span></div></div>
+    <div><h3>Tools</h3><div class="chips"><span>Android Studio</span><span>VS Code</span><span>Git</span><span>GitHub</span><span>Clean Architecture</span></div></div>
+  </div>
+</section>
+
+<section id="work">
+  <h2>Things I’ve shipped</h2>
+  <div class="grid">
+    <div class="card" tabindex="0" role="button" aria-label="Om Jeweler project details"><div class="in">
+      <div class="face"><h3>Om Jeweler</h3><p>Retail billing app for jewelry pricing, works fully offline.</p><div class="chips"><span>Kotlin</span><span>Room</span><span>MVVM</span></div><p class="hint" style="margin:12px 0 0">Tap or hover to flip</p></div>
+      <div class="face b"><ul><li>Prices by weight, market rate and making charges.</li><li>Room database keeps customer and purchase history offline.</li><li>Type-safe Jetpack Navigation with Kotlin Serialization.</li><li>Custom PDF module for branded invoices.</li></ul><a class="gh" href="https://github.com/poorva-mane" target="_blank" rel="noopener">View on GitHub</a></div>
+    </div></div>
+    <div class="card" tabindex="0" role="button" aria-label="Blogging website project details"><div class="in">
+      <div class="face"><h3>Full-stack blog</h3><p>Blogging platform with secure login, posts and comments.</p><div class="chips"><span>Node.js</span><span>Express</span><span>MongoDB</span></div><p class="hint" style="margin:12px 0 0">Tap or hover to flip</p></div>
+      <div class="face b"><ul><li>Full CRUD for posts and comments on MongoDB (Mongoose).</li><li>REST APIs with JWT auth and bcrypt password hashing.</li><li>Responsive UI in HTML5, CSS3 and vanilla JavaScript.</li><li>MVC folder structure managed on GitHub.</li></ul><a class="gh" href="https://github.com/poorva-mane" target="_blank" rel="noopener">View on GitHub</a></div>
+    </div></div>
+    <div class="card" tabindex="0" role="button" aria-label="Attendance system project details"><div class="in">
+      <div class="face"><h3>Attendance system</h3><p>Android app for tracking student attendance.</p><div class="chips"><span>Compose</span><span>Room</span><span>StateFlow</span></div><p class="hint" style="margin:12px 0 0">Tap or hover to flip</p></div>
+      <div class="face b"><ul><li>Student attendance saved locally with Room.</li><li>Login, signup and forgot-password screens with validation.</li><li>Material Design UI built in Jetpack Compose.</li><li>MVVM with ViewModel and StateFlow.</li></ul><a class="gh" href="https://github.com/poorva-mane" target="_blank" rel="noopener">View on GitHub</a></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Where I’ve worked</h2>
+  <div class="jobs">
+    <h3>Android Developer Intern</h3>
+    <div class="m">DevAlpha, College Incubation Center · 2024 – 2025</div>
+    <ul><li>Built Android apps in Kotlin and Jetpack Compose using MVVM.</li><li>Turned UI/UX wireframes into production-ready code.</li><li>Worked with a startup team from requirements to deployment.</li><li>Wrote clean, modular code in an agile environment.</li></ul>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Where I’ve studied</h2>
+  <div class="eduG">
+    <div><span class="big">8.8</span><b>B.Tech, Computer Science &amp; Engineering</b><small>Sanjay Ghodawat University, Kolhapur · CGPA out of 10 · graduating 2027</small></div>
+    <div><span class="big">89.7%</span><b>Class 12, Science</b><small>G.I. Bagewadi College, Nipani</small></div>
+    <div><span class="big">95.2%</span><b>Class 10</b><small>SHES Girls High School, Kognoli</small></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Let’s build something.</h2>
+  <p class="lead">I’m looking for internship and junior roles in Android and web development.</p>
+  <div class="mail"><span id="em">poorvam147@gmail.com</span><button type="button" id="cp">Copy email</button></div>
+  <div class="links">
+    <a class="btn g" href="https://github.com/poorva-mane" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn g" href="https://linkedin.com/in/poorvamane-695335301" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <p style="color:var(--mute);margin-top:22px">Nipani, Karnataka, India</p>
+</section>
+</main>
+<footer>© 2026 Poorva Mane</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('click',e=>{if(!e.target.closest('a'))c.classList.toggle('flip')});c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('flip')}})});
+const cp=document.getElementById('cp');cp.addEventListener('click',async()=>{const t=document.getElementById('em').textContent;try{await navigator.clipboard.writeText(t);cp.textContent='Copied!'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('em'));const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Press Ctrl+C to copy'}setTimeout(()=>cp.textContent='Copy email',2500)});
+(function(){
+const T=THREE,cv=document.getElementById('c');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=innerWidth,H=innerHeight,mobile=W<760;
+const ren=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:!mobile});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(W,H);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(38,W/H,.1,100);cam.position.set(0,0,9);
+sc.add(new T.AmbientLight(0xffe2cc,.8));
+const dl=new T.DirectionalLight(0xffffff,1);dl.position.set(3,4,5);sc.add(dl);
+const gl=new T.PointLight(0xff7a2f,1.6,14);gl.position.set(-2,1,3);sc.add(gl);
+const M=(c,r=.6)=>new T.MeshStandardMaterial({color:c,roughness:r});
+const root=new T.Group();sc.add(root);
+// character
+const ch=new T.Group();root.add(ch);
+const body=new T.Mesh(new T.CylinderGeometry(.75,.95,1.5,32),M(0xff7a2f));body.position.y=-.9;ch.add(body);
+const pocket=new T.Mesh(new T.BoxGeometry(.7,.35,.1),M(0xe8631a));pocket.position.set(0,-1.25,.9);ch.add(pocket);
+const head=new T.Group();head.position.y=.35;ch.add(head);
+head.add(new T.Mesh(new T.SphereGeometry(.8,32,32),M(0xd9a074,.8)));
+const hair=new T.Mesh(new T.SphereGeometry(.85,32,32,0,Math.PI*2,0,Math.PI*.55),M(0x2a1a14));hair.position.y=.08;hair.rotation.x=-.25;head.add(hair);
+const bun=new T.Mesh(new T.SphereGeometry(.3,24,24),M(0x2a1a14));bun.position.set(0,.95,-.3);head.add(bun);
+[-.3,.3].forEach(x=>{
+ const e=new T.Mesh(new T.SphereGeometry(.12,16,16),M(0xffffff,.3));e.position.set(x,.1,.7);head.add(e);
+ const p=new T.Mesh(new T.SphereGeometry(.06,12,12),M(0x1a0d08));p.position.set(x,.1,.8);p.name='pupil';head.add(p);
+ const g=new T.Mesh(new T.TorusGeometry(.2,.025,12,32),M(0x1a1a1a,.3));g.position.set(x,.1,.76);head.add(g);
+});
+const smile=new T.Mesh(new T.TorusGeometry(.2,.03,8,24,Math.PI),M(0x7a2a1a));smile.rotation.z=Math.PI;smile.position.set(0,-.22,.74);head.add(smile);
+const armL=new T.Group();armL.position.set(-.95,-.4,0);const a1=new T.Mesh(new T.CylinderGeometry(.17,.17,1,16),M(0xff7a2f));a1.position.y=-.4;armL.add(a1);ch.add(armL);armL.rotation.z=.3;
+const armR=new T.Group();armR.position.set(.95,-.4,0);const a2=new T.Mesh(new T.CylinderGeometry(.17,.17,1,16),M(0xff7a2f));a2.position.y=.45;const hand=new T.Mesh(new T.SphereGeometry(.2,16,16),M(0xd9a074,.8));hand.position.y=1;a2.add(hand);armR.add(a2);ch.add(armR);
+// laptop
+function codeTex(){const c=document.createElement('canvas');c.width=256;c.height=160;const x=c.getContext('2d');x.fillStyle='#120a06';x.fillRect(0,0,256,160);
+ const L=['fun MainScreen() {','  val vm: BillVM = viewModel()','  Column {','    Text("Om Jeweler")','    InvoiceList(vm.items)','  }','}'];x.font='15px monospace';
+ L.forEach((l,i)=>{x.fillStyle=i%2?'#ffb347':'#7fe0a8';x.fillText(l,10,26+i*20)});return new T.CanvasTexture(c)}
+const lap=new T.Group();lap.add(new T.Mesh(new T.BoxGeometry(1.5,.08,1),M(0x3a3a3a,.4)));
+const scr=new T.Mesh(new T.BoxGeometry(1.5,.95,.06),M(0x222222));scr.position.set(0,.5,-.5);scr.rotation.x=-.2;lap.add(scr);
+const sf=new T.Mesh(new T.PlaneGeometry(1.4,.85),new T.MeshBasicMaterial({map:codeTex()}));sf.position.z=.035;scr.add(sf);
+lap.position.set(2.3,-1.4,.5);root.add(lap);
+// skill tiles
+const ring=new T.Group();root.add(ring);ring.rotation.x=.35;
+const names=['Kotlin','Compose','Java','Node','Mongo','AWS','Docker','Git'],cols=['#7f52ff','#3ddc84','#e76f00','#5fa04e','#13aa52','#ff9900','#2496ed','#f05032'];
+names.forEach((n,i)=>{
+ const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');x.fillStyle=cols[i];x.fillRect(0,0,128,128);
+ x.fillStyle='#fff';x.font='bold 26px Outfit,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(n,64,64);
+ const m=new T.Mesh(new T.BoxGeometry(.6,.6,.2),new T.MeshStandardMaterial({map:new T.CanvasTexture(c),roughness:.4}));
+ m.userData.a=i/names.length*Math.PI*2;ring.add(m)});
+// orange bolt shapes
+const bolt=new T.Mesh(new T.OctahedronGeometry(.4),new T.MeshStandardMaterial({color:0xff7a2f,emissive:0xff5a10,emissiveIntensity:.6,roughness:.2,metalness:.3}));bolt.position.set(-2.6,2,0);root.add(bolt);
+const bolt2=bolt.clone();bolt2.position.set(2.8,1.9,-1);bolt2.scale.setScalar(.7);root.add(bolt2);
+// particles
+const N=mobile?500:1500,pa=new Float32Array(N*3);for(let i=0;i<N*3;i++)pa[i]=(Math.random()-.5)*(i%3==2?10:22);
+const pts=new T.Points(new T.BufferGeometry().setAttribute('position',new T.BufferAttribute(pa,3)),new T.PointsMaterial({color:0xffa060,size:.03,transparent:true,opacity:.6}));sc.add(pts);
+// layout
+function layout(){W=innerWidth;H=innerHeight;mobile=W<760;ren.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix();
+ root.userData.bx=mobile?0:2.4;root.userData.by=mobile?-1.9:0;root.scale.setScalar(mobile?.55:1)}
+layout();addEventListener('resize',layout);
+let mx=0,my=0,sy=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
+addEventListener('scroll',()=>sy=scrollY/innerHeight,{passive:true});
+const clk=new T.Clock();
+function tick(){
+ const t=reduce?0:clk.getElapsedTime();
+ const s=Math.min(sy,3);
+ root.position.x+=((root.userData.bx-(s>.6?(mobile?0:1.2):0))-root.position.x)*.06;
+ root.position.y+=((root.userData.by+s*1.2)-root.position.y)*.06;
+ root.rotation.y=s*.6;
+ ch.position.y=Math.sin(t*1.5)*.08;
+ head.rotation.y+=(mx*.5-head.rotation.y)*.1;head.rotation.x+=(my*.3-head.rotation.x)*.1;
+ head.children.forEach(o=>{if(o.name==='pupil'){o.position.x=Math.sign(o.position.x)*.3+mx*.05;o.position.y=.1-my*.04}});
+ armR.rotation.z=2.7+Math.sin(t*5)*.3;
+ ring.children.forEach(m=>{const a=m.userData.a+t*.5;m.position.set(Math.cos(a)*2.6,0,Math.sin(a)*2.6);m.rotation.y=-a+Math.PI/2});
+ bolt.rotation.y=t;bolt.rotation.x=t*.6;bolt.position.y=2+Math.sin(t)*.2;bolt2.rotation.y=-t*.8;
+ lap.position.y=-1.4+Math.sin(t*1.2)*.1;lap.rotation.y=-.5+mx*.2;
+ pts.rotation.y=t*.02;gl.position.x=-2+mx*2;
+ ren.render(sc,cam);requestAnimationFrame(tick)}
+tick();
+})();
+</script>
+</body>
+</html>
